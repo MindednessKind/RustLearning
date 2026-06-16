@@ -24,6 +24,7 @@ fn input_number() -> u64 {
 
 pub fn main() {
     let secret:u64 = get_secret();
+    println!("Guessing Game");
     loop {
         let input = input_number();
 
