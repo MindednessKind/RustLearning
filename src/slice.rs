@@ -11,7 +11,7 @@ fn first_word(s: &str) -> &str {
 
 pub fn main() {
     let mut strs = String::from("Hello World");
-    let word = first_word(&strs);
+    let word = first_word(&strs).to_string();
 
     println!("Whole String: {strs}");
     println!("First Word: {}", word);

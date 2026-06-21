@@ -1,32 +1,47 @@
 mod guess;
 mod slice;
+mod struct_test;
+mod hashmap;
+mod vector;
 
 use std::io;
 
 fn input_number() -> u64 {
     let mut input = String::new();
 
-    io::stdin()
-        //在stdin中操作
-        .read_line(&mut input)
-        //读入后获得 Result<> 强制要求对结果进行错误处理
-        .expect("Failed in read line");
-    // 错误处理
+    // match io::stdin().read_line(&mut input) {
+    //     Ok(_) => {},
+    //     Err(err_msg) => {
+    //         println!("Input Error: {err_msg}")
+    //     }
+    // }
+    if let Err(err_msg) = io::stdin().read_line(&mut input) {
+        println!("Input Error: {err_msg}");
+    }
 
-    input.trim().parse().expect("Not a Formatted Number")
+    match input.trim().parse() {
+        Ok(num) => num,
+        Err(err_msg) => {
+            println!("Parse Error: {err_msg}");
+            0
+        }
+    }
 }
 
 fn main() {
     println!("Select things");
-    println!("\n1. Guess\n2. Slice\n");
-    
+
     let input = input_number();
-    if input == 1 {
-        guess::main();
-    } else if input == 2 {
-        slice::main();
-    } else {
-        println!("Selected Invalid");
+
+    match input {
+        1 => guess::main(),
+        2 => slice::main(),
+        3 => struct_test::main(),
+        4 => vector::main(),
+        5 => hashmap::main(),
+        _ => {
+            println!("Select Invalid");
+        }
     }
 
     // println!("Hello, world!");
